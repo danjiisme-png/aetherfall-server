@@ -1,0 +1,10 @@
+# Blueprint for render.com: a free Node.js web service close to Indonesia.
+services:
+  - type: web
+    name: aetherfall-rooms
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: "true"
+    startCommand: node room_server.mjs
+    healthCheckPath: /
