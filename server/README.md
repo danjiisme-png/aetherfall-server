@@ -2,16 +2,15 @@
 
 Relay kecil untuk co-op Aetherfall. Hanya meneruskan pesan antar pemain dalam satu room; tidak menyimpan data dan tidak memakai akun.
 
-## Memasang di Render (gratis)
-1. Buat akun di [github.com](https://github.com) dan [render.com](https://render.com).
-2. Di GitHub: **New repository**, beri nama `aetherfall-server`, lalu **uploading an existing file** dan seret semua isi folder ini (`room_server.mjs`, `package.json`, `render.yaml`, `README.md`). Tekan **Commit changes**. Game-nya sendiri tidak perlu diunggah.
-3. Di Render: **New → Blueprint**, hubungkan GitHub, pilih repo `aetherfall-server`, lalu **Apply**. Pastikan paketnya *Free*.
-4. Setelah statusnya *Live*, buka alamatnya (misalnya `https://aetherfall-rooms-xxxx.onrender.com`). Harus muncul tulisan "Aetherfall room server is running."
-5. Di game: **Co-op → Online server**, tempel alamat itu. Semua pemain mengisi alamat yang sama.
+Isi folder: `rooms.mjs` (aturan room), `worker.mjs` + `wrangler.toml` (untuk Cloudflare), `room_server.mjs` + `package.json` + `render.yaml` (program Node.js biasa).
 
-## Yang perlu diketahui tentang paket gratis
-- Server tidur setelah 15 menit tanpa pemain. Orang pertama yang masuk menunggu sekitar 1 menit.
-- Server bisa dimulai ulang kapan saja. Game menyambung dan membuka room yang sama lagi secara otomatis.
-- Jatahnya 750 jam per bulan, cukup untuk satu server yang menyala terus.
+## Memasang di Cloudflare Workers (paket gratis)
+1. Buat akun di [dash.cloudflare.com](https://dash.cloudflare.com).
+2. **Workers & Pages → Create → Import a repository**, pilih repo ini, isi *Root directory* dengan `server`, lalu **Deploy**.
+3. Buka alamatnya. Harus muncul tulisan "Aetherfall room server is running."
+4. Di game: **Co-op → Online server**, tempel alamat itu. Semua pemain mengisi alamat yang sama.
 
-Tempat lain juga bisa asalkan mendukung Node.js 18+ dan WebSocket: jalankan `node room_server.mjs`, port dari variabel `PORT`.
+Bila jatah harian paket gratis habis, server menolak pemain sampai jatahnya diisi ulang (jam 7 pagi WIB).
+
+## Tempat lain
+Hosting yang mendukung Node.js 18+ dan WebSocket: jalankan `node room_server.mjs`, port dari variabel `PORT`. `render.yaml` untuk Render, tetapi Render meminta kartu bank walaupun paketnya gratis (dicoba Desember 2026).
