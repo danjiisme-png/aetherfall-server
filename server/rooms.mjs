@@ -63,7 +63,13 @@ export function handle(c, d) {
     for (const m of room.members) m.client?.send({ op: "msg", from: c.id, d: d.d });
   } else if (d.op === "to" && room) {
     room.members.find((m) => m.id === Number(d.id))?.client?.send({ op: "msg", from: c.id, d: d.d });
-  } else if (d.op === "lock" && room && room.host === c.id) room.locked = true;
+  } else if (d.op === "lock" && room && room.host === c.id) {
+    room.locked = d.on !== false;
+    if (!room.locked) { // a new round: the places of players who left are free again
+      room.members = room.members.filter((m) => m.client);
+      announce(room);
+    }
+  }
 }
 
 export function drop(c) {
